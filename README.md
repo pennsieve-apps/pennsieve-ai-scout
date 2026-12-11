@@ -20,6 +20,7 @@ blackboard for the downstream stages: `pennsieve-ai-hypothesize`,
 | `DISCOVER_API_HOST` | `https://api.pennsieve.io/discover` | Pennsieve Discover API base URL |
 | `VP_RAG_PATH` | `/mnt/layers/pennsieve-ai-rag` | Optional persistent RAG layer mount |
 | `VP_REQUIRE_DEEP_EVIDENCE` | `0` | Set to `1` to fail unless compatible full-text evidence is available |
+| `VP_EXIT_ZERO_ON_ERROR` | `false` | Test runs only: a failed run exits 0 and writes `FAILED.txt`, so its outputs are uploaded |
 
 No `INPUT_DIR` consumption — Scout is the first stage.
 
