@@ -12,7 +12,12 @@ import sys
 from pennsieve_ai_utils.blackboard import Blackboard
 from pennsieve_ai_utils.llm import LLMClient
 from pennsieve_ai_utils.models import ModelNotAvailable
-from pennsieve_ai_utils.processor import ProcessorEnv, install_sigterm_handler, write_outputs
+from pennsieve_ai_utils.processor import (
+    ProcessorEnv,
+    install_sigterm_handler,
+    run_processor,
+    write_outputs,
+)
 
 from scout.pipeline import run_scout
 from scout.tools import pennsieve_discover
@@ -105,5 +110,12 @@ def main() -> int:
     return 0
 
 
+def run() -> int:
+    """`main` as the container runs it. With VP_EXIT_ZERO_ON_ERROR set (test
+    workflows only), a failed run exits 0 and leaves FAILED.txt in OUTPUT_DIR,
+    so the platform still uploads its outputs."""
+    return run_processor(main, stage=STAGE)
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run())

@@ -51,6 +51,11 @@ parameters:
     description: When true, writes every LLM request and response to llm-io.scout.jsonl in the output.
     type: boolean
     defaultValue: false
+  - name: VP_EXIT_ZERO_ON_ERROR
+    label: Exit successfully on error (test runs only)
+    description: When true, a failed run still exits 0 and writes FAILED.txt with the error, so the workflow uploads its outputs (partial blackboard, usage, LLM I/O log) for inspection. Leave off in multi-stage workflows; the next stage would read an incomplete blackboard.
+    type: boolean
+    defaultValue: false
 
 outputs:
   - name: blackboard
