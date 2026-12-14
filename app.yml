@@ -59,8 +59,9 @@ parameters:
 
 outputs:
   - name: blackboard
-    description: blackboard.json (and a blackboard.scout.json snapshot) for the downstream stages, rag_papers.json (papers chosen for the RAG index), notebook.jsonl, usage.jsonl, run.json and PROVENANCE.md.
+    description: blackboard.json (and a blackboard.scout.json snapshot) for the downstream stages, rag_papers.json (papers chosen for the RAG index), notebook.jsonl, usage.jsonl, run.json and PROVENANCE.md. When VP_EXIT_ZERO_ON_ERROR is true and the run fails, FAILED.txt with the exit code and traceback.
     mediaTypes:
       - application/json
       - application/jsonl
       - text/markdown
+      - text/plain
