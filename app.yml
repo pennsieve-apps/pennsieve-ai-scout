@@ -53,7 +53,7 @@ parameters:
     defaultValue: false
   - name: VP_BUILD_RAG
     label: Build the RAG index
-    description: When true, Scout ends by building the RAG index in the rag folder of its output, where Hypothesize looks for it. The index holds the full text of the papers Scout chose and passages describing the dataset and its files. Embeddings come from Amazon Bedrock, so the run needs Bedrock access. Turn off to test the workflow without an index.
+    description: When true, Scout ends by building the RAG index in the rag folder of its output, where Hypothesize looks for it. The index holds the full text of the papers Scout chose and passages describing the dataset and its files. Embeddings go through the LLM governor, so the embedding model (amazon.titan-embed-text-v2:0 by default) must be on the node's allow-list. Turn off to test the workflow without an index.
     type: boolean
     defaultValue: true
   - name: VP_EXIT_ZERO_ON_ERROR
