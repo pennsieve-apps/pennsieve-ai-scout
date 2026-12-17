@@ -105,9 +105,42 @@ def main() -> int:
     else:
         bb.log(STAGE, "done", "")
 
+    # --- Build the RAG index for the next stage ---
+    if build_rag_enabled():
+        try:
+            build_rag_index(bb, output_dir, seed_doi)
+        except (Exception, KeyboardInterrupt) as e:
+            bb.log(STAGE, "fatal", f"RAG index build failed: {e!r}")
+            write_outputs(bb, output_dir, client.usage_log, stage=STAGE)
+            raise
+
     write_outputs(bb, output_dir, client.usage_log, stage=STAGE)
     print(f"\nWrote: {output_dir / 'blackboard.json'}")
     return 0
+
+
+def build_rag_enabled() -> bool:
+    return os.environ.get("VP_BUILD_RAG", "").strip().lower() in ("1", "true", "yes")
+
+
+def build_rag_index(bb: Blackboard, output_dir, seed_doi: str) -> None:
+    """Build the RAG index into `<OUTPUT_DIR>/rag`, where Hypothesize looks for it.
+
+    The index holds the full text of the papers Scout chose (rag_papers.json),
+    the dataset's own linked papers, and passages describing the dataset: its
+    description, README, contributors, file layout, and a data dictionary read
+    from FCS and EDF file headers. Embeddings come from Bedrock. A required
+    paper with no text, or a failed build, raises and stops the stage.
+    """
+    from pennsieve_ai_utils.tools import rag_build
+
+    # Index the dataset version Scout used: the reader only accepts an index
+    # whose DOI matches the seed dataset's DOI on the blackboard.
+    dataset_doi = next((d.doi for d in bb.dataset_summaries if d.id == bb.subsystem and d.doi), "") or seed_doi
+    dois, required = rag_build.papers_from_scout(output_dir)
+    print(f"\n--- building the RAG index for {dataset_doi}: {len(dois)} papers chosen by Scout ---", flush=True)
+    leaf = rag_build.build_index(dataset_doi, output_dir / "rag", paper_dois=dois, required_dois=required)
+    bb.log(STAGE, "rag_index", f"built {leaf.relative_to(output_dir)}")
 
 
 def run() -> int:
