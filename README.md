@@ -146,3 +146,16 @@ $OUTPUT_DIR/blackboard.json
 
 Deferred to v2: `collaboration_scout` (currently dataset-first runs have an
 empty `lab_profile`, so this agent has nothing to do).
+
+## Explore it with an AI assistant
+
+Tools such as Claude Code, Codex, or Cursor can read this repository for you. Open the tool in
+the cloned folder and ask in plain words. For example:
+
+> Read `README.md` and `src/scout/pipeline.py`. Then explain, in order, what Scout does with a
+> dataset DOI and what it writes at the end.
+
+> Open the prompts in `src/scout/prompts/` and summarize what each agent is asked to do.
+
+> Read `src/scout/agents/verifier.py` and explain how a literature claim is checked against its
+> source.
