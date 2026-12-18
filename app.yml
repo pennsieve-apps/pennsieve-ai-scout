@@ -51,6 +51,11 @@ parameters:
     description: When true, writes every LLM request and response to llm-io.scout.jsonl in the output.
     type: boolean
     defaultValue: false
+  - name: VP_BUILD_RAG
+    label: Build the RAG index
+    description: When true, Scout ends by building the RAG index in the rag folder of its output, where Hypothesize looks for it. The index holds the full text of the papers Scout chose and passages describing the dataset and its files. Embeddings go through the LLM governor, so the embedding model (amazon.titan-embed-text-v2:0 by default) must be on the node's allow-list. Turn off to test the workflow without an index.
+    type: boolean
+    defaultValue: true
   - name: VP_EXIT_ZERO_ON_ERROR
     label: Exit successfully on error (test runs only)
     description: When true, a failed run still exits 0 and writes FAILED.txt with the error, so the workflow uploads its outputs (partial blackboard, usage, LLM I/O log) for inspection. Leave off in multi-stage workflows; the next stage would read an incomplete blackboard.
@@ -59,9 +64,10 @@ parameters:
 
 outputs:
   - name: blackboard
-    description: blackboard.json (and a blackboard.scout.json snapshot) for the downstream stages, rag_papers.json (papers chosen for the RAG index), notebook.jsonl, usage.jsonl, run.json and PROVENANCE.md. When VP_EXIT_ZERO_ON_ERROR is true and the run fails, FAILED.txt with the exit code and traceback.
+    description: blackboard.json (and a blackboard.scout.json snapshot) for the downstream stages, rag_papers.json (papers chosen for the RAG index), the rag folder (the index itself, when VP_BUILD_RAG is true), notebook.jsonl, usage.jsonl, run.json and PROVENANCE.md. When VP_EXIT_ZERO_ON_ERROR is true and the run fails, FAILED.txt with the exit code and traceback.
     mediaTypes:
       - application/json
       - application/jsonl
       - text/markdown
       - text/plain
+      - application/gzip
